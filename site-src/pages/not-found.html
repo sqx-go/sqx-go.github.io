@@ -1,12 +1,37 @@
 <section class="not-found">
-  <p class="hero-kicker">404</p>
-  <h1>No rows returned</h1>
-  <p class="hero-lead">The page you asked for doesn't exist. It may have moved, or the link may be mistyped.</p>
-<pre class="output"><code>sqx "SELECT * FROM pages WHERE url = 'this-page'"
--- 0 rows</code></pre>
+  <div class="not-found-copy">
+  <p class="hero-kicker">Error 404 · ENOENT</p>
+  <h1>No such file or directory</h1>
+  <p class="hero-lead">The shell looked everywhere and came back empty. The page may have moved, or the link may be mistyped. Here's what does exist.</p>
   <div class="hero-actions">
-    <a class="button is-primary" href="/">Go home</a>
+    <a class="button is-primary" href="/">cd ~ (go home)</a>
     <a class="button" href="/site/install/">Read the docs</a>
-    <a class="button" href="/site/functions/">SQL functions</a>
+    <a class="button" href="/site/unix-tools/">Unix tools</a>
+  </div>
+  </div>
+
+  <div class="hero-terminal shell" aria-label="A terminal session showing the missing page and where to go instead">
+    <div class="terminal-bar"><span></span><span></span><span></span><em>~/sqx — bash</em></div>
+    <div class="shell-body">
+      <p><span class="shell-prompt">you@sqx:~$</span> cd <span class="shell-path" data-requested-path>/this-page</span></p>
+      <p class="shell-error">bash: cd: <span data-requested-path>/this-page</span>: No such file or directory</p>
+      <p><span class="shell-prompt">you@sqx:~$</span> sqx "SELECT url FROM pages WHERE url = '<span class="shell-path" data-requested-path>/this-page</span>'"</p>
+      <p class="shell-muted">-- 0 rows</p>
+      <p><span class="shell-prompt">you@sqx:~$</span> echo $?</p>
+      <p class="shell-muted">404</p>
+      <p><span class="shell-prompt">you@sqx:~$</span> ls /site</p>
+      <ul class="shell-listing" aria-label="Pages that exist">
+        <li><a href="/site/install/">install/</a></li>
+        <li><a href="/site/quick-start/">quick-start/</a></li>
+        <li><a href="/site/functions/">functions/</a></li>
+        <li><a href="/site/cookbook/">cookbook/</a></li>
+        <li><a href="/site/unix-tools/">unix-tools/</a></li>
+        <li><a href="/site/code/">code/</a></li>
+        <li><a href="/site/about/">about/</a></li>
+        <li><a href="/">home/</a></li>
+      </ul>
+      <p><span class="shell-prompt">you@sqx:~$</span> <span class="shell-cursor" aria-hidden="true"></span></p>
+    </div>
   </div>
 </section>
+<script src="/site/assets/not-found.js" defer></script>

@@ -6,6 +6,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -23,12 +24,16 @@ ROOT_FILES = {"", "404.html"}
 DOCS_TRAIL = [["Docs", f"{PAGES_DIRECTORY_NAME}/install/"]]
 TOOLS_INSERT_AFTER_PATH = f"{PAGES_DIRECTORY_NAME}/functions/"
 TOOLS_NAVIGATION_BEFORE_GROUP = "More"
+CODE_SOURCE_PATHS = ["sqx", "go.mod"]
+CODE_PAGE_PATH = f"{PAGES_DIRECTORY_NAME}/code/"
+CODE_BUNDLE_PATH = f"{CODE_PAGE_PATH}sqx-code.json"
 
 SITE_URL = "https://sqx-go.github.io"
 SITE_ROOT = "/"
 SITE_NAME = "sqx"
 SITE_TAGLINE = "SQL for Unix streams and the web"
 REPOSITORY_URL = "https://github.com/sqx-go/sqx-go.github.io"
+CODE_BROWSE_URL = f"{REPOSITORY_URL}/blob/main/"
 AUTHOR_NAME = "Abhishek Sengar"
 AUTHOR_LINKS = ["https://github.com/monad-one", "https://www.linkedin.com/in/abhishek-sengar"]
 HEADING_PATTERN = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>', re.S)
@@ -48,6 +53,7 @@ def build_site():
     for page in pages:
         rendered = render_page(layout, page, read_page_body(page), navigation, doc_pages)
         write_page(page["path"], rendered)
+    write_code_bundle()
     write_sitemap(pages)
     write_robots()
     print(f"built {len(pages)} pages: index.html at the root, the rest in {PAGES_DIRECTORY_NAME}/")
@@ -200,6 +206,8 @@ def render_structured_data(page):
         graph.append(breadcrumb_schema(page))
     elif page["path"] == f"{PAGES_DIRECTORY_NAME}/about/":
         graph.append(profile_schema(page))
+    elif page["layout"] == "code":
+        graph.append(source_code_schema(page))
     payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
     safe_payload = payload.replace("</", "<\\/")
     return f'<script type="application/ld+json">\n{safe_payload}\n</script>'
@@ -272,10 +280,40 @@ def profile_schema(page):
     return {"@type": "ProfilePage", "name": page["title"], "url": absolute_url(page["path"]), "mainEntity": person}
 
 
+def source_code_schema(page):
+    return {
+        "@type": "SoftwareSourceCode",
+        "name": f"{SITE_NAME} source code",
+        "description": page["description"],
+        "url": absolute_url(page["path"]),
+        "codeRepository": REPOSITORY_URL,
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+        "targetProduct": {"@id": f"{SITE_URL}/#software"},
+        "author": author_schema(),
+    }
+
+
 def write_page(path, rendered):
     target = OUTPUT_DIRECTORY / path / "index.html" if path.endswith("/") or path == "" else OUTPUT_DIRECTORY / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(rendered)
+
+
+def write_code_bundle():
+    files = [{"path": relative_path, "content": (REPO_ROOT / relative_path).read_text()}
+             for relative_path in tracked_source_paths()]
+    payload = json.dumps({"browseUrl": CODE_BROWSE_URL, "files": files}, ensure_ascii=False, separators=(",", ":"))
+    target = OUTPUT_DIRECTORY / CODE_BUNDLE_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(payload)
+
+
+def tracked_source_paths():
+    result = subprocess.run(["git", "ls-files", "--", *CODE_SOURCE_PATHS], cwd=REPO_ROOT, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise SystemExit(f"git is needed to list the tracked source files: {result.stderr.strip()}")
+    return sorted(path for path in result.stdout.splitlines() if path)
 
 
 def write_sitemap(pages):

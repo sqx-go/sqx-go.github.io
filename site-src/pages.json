@@ -75,6 +75,10 @@
           "Build from source"
         ],
         [
+          "site/code/",
+          "Source code"
+        ],
+        [
           "site/about/",
           "About"
         ]
@@ -386,6 +390,22 @@
       ]
     },
     {
+      "path": "site/code/",
+      "source": "code",
+      "layout": "code",
+      "section": "code",
+      "nav_label": "Source code",
+      "priority": "0.6",
+      "title": "sqx Source Code Browser: Every Go File | sqx",
+      "description": "Browse the complete sqx source in the browser: a file tree, highlighted Go with line numbers, and links to any file or line you can share.",
+      "keywords": [
+        "sqx source code",
+        "sqx go source",
+        "sql cli go source",
+        "sqlite go command line source"
+      ]
+    },
+    {
       "path": "site/about/",
       "source": "about",
       "layout": "page",
@@ -406,7 +426,8 @@
       "nav_label": "Page not found",
       "noindex": true,
       "title": "Page not found | sqx",
-      "description": "This page does not exist. Find sqx documentation, the SQL function reference and the cookbook from here."
+      "description": "This page does not exist. Find sqx documentation, the SQL function reference and the cookbook from here.",
+      "section": "not-found"
     }
   ]
 }

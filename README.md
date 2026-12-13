@@ -7,7 +7,7 @@
 [![Go](https://img.shields.io/badge/built%20with-Go-00ADD8)](https://go.dev/)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows%20%7C%20FreeBSD-lightgrey)
 
-**📖 Documentation: [sqx-go.github.io](https://sqx-go.github.io/)** · [Install](https://sqx-go.github.io/install/) · [Quick start](https://sqx-go.github.io/quick-start/) · [SQL functions](https://sqx-go.github.io/functions/) · [Cookbook](https://sqx-go.github.io/cookbook/)
+**📖 Documentation: [sqx-go.github.io](https://sqx-go.github.io/)** · [Install](https://sqx-go.github.io/install/) · [Quick start](https://sqx-go.github.io/quick-start/) · [SQL functions](https://sqx-go.github.io/functions/) · [Cookbook](https://sqx-go.github.io/cookbook/) · [Source code](https://sqx-go.github.io/site/code/)
 
 `sqx` is a free, open-source **SQL command-line tool** that loads CSV, TSV, JSON, JSON Lines (NDJSON) and plain-text lines into **SQLite** tables, then lets you query them with SQL. It also adds SQL functions for HTTP fetching (with a persistent cache), HTML extraction, DNS lookups, URL parsing, regex, hashing and entropy, so you can do **web scraping, URL auditing, SEO checks and log analysis in plain SQL**.
 
